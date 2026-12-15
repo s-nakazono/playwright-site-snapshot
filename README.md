@@ -55,13 +55,15 @@ docker run --rm -it --init --ipc=host \
 スクレイピング練習用に公開されているサイトで試す例です。
 
 ```bash
+# 1回目
 node site-snapshot.mjs https://quotes.toscrape.com/ --label a --max-pages 5 --delay 500 --out output/a
+# 2回目
+node site-snapshot.mjs https://quotes.toscrape.com/ --label a --max-pages 5 --delay 500 --out output/b
 ```
 
 ### 3. 2回分を比較する
 
 ```bash
-node site-snapshot.mjs https://quotes.toscrape.com/ --label b --max-pages 5 --delay 500 --out output/b
 diff -rq output/a/html output/b/html
 ```
 
